@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "GPL-3.0-only"
+
+[[mods]]
+modId = "sf_sniffer_amulet"
+version = "${version}"
+displayName = "Sniffer Amulet"
+authors = "SkyFramework"
+logoFile = "assets/sf_sniffer_amulet/icon.png"
+description = '''A craftable amulet to store a sniffer with all its data and release it anywhere. Owner-locked and indestructible when full.'''
+
+[[dependencies.sf_sniffer_amulet]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.sf_sniffer_amulet]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.20.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[mixins]]
+config = "sf_sniffer_amulet.mixins.json"

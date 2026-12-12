@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "sf_sniffer_amulet",
+  "version": "${version}",
+  "name": "Sniffer Amulet",
+  "description": "A craftable amulet to store a sniffer with all its data and release it anywhere. Owner-locked and indestructible when full.",
+  "authors": ["SkyFramework"],
+  "license": "GPL-3.0-only",
+  "icon": "assets/sf_sniffer_amulet/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.skyframework.snifferamulet.fabric.SnifferAmuletFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*",
+    "minecraft": "~1.20.1",
+    "java": ">=17"
+  },
+  "mixins": ["sf_sniffer_amulet.mixins.json"]
+}
