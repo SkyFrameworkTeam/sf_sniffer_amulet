@@ -1,0 +1,19 @@
+{
+  "item.sf_sniffer_amulet.sniffer_amulet": "Sniffer Amulet",
+  "item.sf_sniffer_amulet.sniffer_amulet.empty": "Empty. Right-click a sniffer to store it.",
+  "item.sf_sniffer_amulet.sniffer_amulet.contains": "Contains: %s",
+  "item.sf_sniffer_amulet.sniffer_amulet.baby": "Baby",
+  "item.sf_sniffer_amulet.sniffer_amulet.adult": "Adult",
+  "item.sf_sniffer_amulet.sniffer_amulet.health": "Health: %s / %s",
+  "item.sf_sniffer_amulet.sniffer_amulet.owner": "Owner: %s",
+  "item.sf_sniffer_amulet.sniffer_amulet.release_hint": "Right-click a block to release it.",
+  "sf_sniffer_amulet.msg.captured": "Sniffer stored in the amulet.",
+  "sf_sniffer_amulet.msg.released": "Sniffer released.",
+  "sf_sniffer_amulet.msg.full": "This amulet already holds a sniffer.",
+  "sf_sniffer_amulet.msg.no_babies": "Babies can't be stored (server setting).",
+  "sf_sniffer_amulet.msg.not_yours": "This sniffer belongs to someone else.",
+  "sf_sniffer_amulet.msg.only_owner": "Only %s can release this sniffer.",
+  "sf_sniffer_amulet.msg.no_space": "There is no room for the sniffer here.",
+  "sf_sniffer_amulet.msg.error": "Could not complete (see the server log). The amulet did not change.",
+  "sf_sniffer_amulet.msg.blocked": "Another mod or the server does not allow sniffers to appear. It is still stored in the amulet."
+}
