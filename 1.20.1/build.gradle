@@ -1,0 +1,75 @@
+plugins {
+    id 'dev.architectury.loom' version '1.11-SNAPSHOT' apply false
+    id 'architectury-plugin' version '3.4-SNAPSHOT'
+    id 'com.gradleup.shadow' version '8.3.6' apply false
+}
+
+// mod_version sube un parche en cada build real pedido explícitamente (build/jar/remapJar), antes de configurar nada,
+// para que jars, metadatos y empaquetado usen todos la versión nueva. No sube con -Pselftest.
+def requestedTasks = gradle.startParameter.taskNames.collect { it.tokenize(':').last() }
+def modVersion = project.mod_version
+if (requestedTasks.any { it in ['jar', 'remapJar', 'build'] } && !gradle.startParameter.projectProperties.containsKey('selftest')) {
+    def propsFile = file('gradle.properties')
+    def m = modVersion =~ /^(\d+)\.(\d+)\.(\d+)$/
+    if (!m.matches()) {
+        throw new GradleException("mod_version '${modVersion}' no tiene forma x.y.z")
+    }
+    int major = m.group(1) as int, minor = m.group(2) as int, patch = (m.group(3) as int) + 1
+    if (patch > 9) { patch = 0; minor += 1 }
+    if (minor > 9) { minor = 0; major += 1 }
+    def newVersion = "${major}.${minor}.${patch}"
+    propsFile.text = propsFile.readLines().collect { it.startsWith('mod_version=') ? "mod_version=${newVersion}" : it }.join(System.lineSeparator()) + System.lineSeparator()
+    logger.lifecycle("mod_version (auto): ${modVersion} -> ${newVersion}")
+    modVersion = newVersion
+}
+
+architectury {
+    minecraft = project.minecraft_version
+}
+
+allprojects {
+    group = rootProject.maven_group
+    version = modVersion
+}
+
+subprojects {
+    apply plugin: 'dev.architectury.loom'
+    apply plugin: 'architectury-plugin'
+
+    base {
+        archivesName = "$rootProject.archives_name-$project.name-$rootProject.minecraft_version"
+    }
+
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        exclusiveContent {
+            forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+            filter { includeGroup 'maven.modrinth' }
+        }
+        mavenCentral()
+    }
+
+    loom {
+        silentMojangMappingsLicense()
+    }
+
+    dependencies {
+        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
+        mappings loom.officialMojangMappings()
+        compileOnly "org.jetbrains.kotlin:kotlin-stdlib:$rootProject.kotlin_version"
+    }
+
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(21)
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        it.options.release = 17
+        it.options.encoding = 'UTF-8'
+    }
+}
+
+// Autoprueba de desarrollo: -Pselftest (ver NOTAS.md)
+ext.selftest = gradle.startParameter.projectProperties.containsKey('selftest')

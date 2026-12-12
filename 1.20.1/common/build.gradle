@@ -1,0 +1,13 @@
+architectury {
+    common rootProject.enabled_platforms.split(',')
+}
+
+if (rootProject.selftest) {
+    sourceSets.main.java.srcDirs += [rootProject.file('selftest/java')]
+}
+
+
+dependencies {
+    // Solo para las anotaciones de mixin del código común.
+    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+}
