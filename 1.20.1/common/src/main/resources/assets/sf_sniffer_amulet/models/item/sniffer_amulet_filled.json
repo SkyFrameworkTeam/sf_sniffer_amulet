@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sf_sniffer_amulet:item/sniffer_amulet_filled"
+  }
+}
